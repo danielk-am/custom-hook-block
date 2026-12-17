@@ -7,9 +7,15 @@ on:
 permissions:
   contents: read
 jobs:
-  qa:
-    uses: danielk-am/wp-plugin-qa/.github/workflows/plugin-qa.yml@main
+  static:
+    uses: danielk-am/wp-plugin-qa/.github/workflows/static.yml@main
     with:
       slug: custom-hook-block
       main-file: custom-hook-block.php
+      woo: false
+  runtime:
+    needs: static
+    uses: danielk-am/wp-plugin-qa/.github/workflows/runtime.yml@main
+    with:
+      slug: custom-hook-block
       woo: false
